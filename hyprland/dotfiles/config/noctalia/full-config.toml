@@ -1,4 +1,5 @@
 [accessibility]
+font_scale = 1.0
 high_contrast = false
 ui_scale = 1.0
 
@@ -160,7 +161,7 @@ icon_size = 42
 inactive_opacity = 0.75999999046325684
 inactive_scale = 0.85000002384185791
 item_spacing = 0
-launcher_custom_image = "/home/guto/arch-hertzog/gnome/dotfiles/themes/Hertzog-Dark/gnome-shell/assets/activities.svg"
+launcher_custom_image = "/home/guto/arch-hertzog/hyprland/dotfiles/config/noctalia/assets/arch-logo.svg"
 launcher_custom_image_colorize = false
 launcher_icon = "grid-dots"
 launcher_position = "start"
@@ -448,8 +449,8 @@ enabled = []
 
 [shell]
 avatar_path = ""
-button_borders = true
-card_borders = true
+button_borders = false
+card_borders = false
 circular_avatar = true
 clipboard_auto_paste = "auto"
 clipboard_confirm_clear_history = true
@@ -461,8 +462,7 @@ corner_radius_scale = 1.0
 date_format = "%A, %x"
 disable_mipmaps = false
 external_ip_enabled = false
-font_family = "sans-serif"
-input_borders = true
+input_borders = false
 launch_apps_as_systemd_services = false
 launch_apps_custom_command = ""
 niri_overview_close_on_launch_enabled = false
@@ -471,7 +471,7 @@ offline_mode = false
 password_style = "default"
 polkit_agent = true
 polkit_colorize_icons = false
-popup_borders = true
+popup_borders = false
 popup_shadows = true
 readline_shortcuts = false
 screen_time_colorize_icons = false
@@ -553,7 +553,7 @@ umbriel_overview_type_to_launch_enabled = false
     session_placement = "floating"
     session_position = "top_center"
     shadow = true
-    transparency_mode = "solid"
+    transparency_mode = "soft"
     wallpaper_placement = "attached"
     wallpaper_position = "auto"
     wallpaper_show_names = true
@@ -665,8 +665,8 @@ umbriel_overview_type_to_launch_enabled = false
     show_all_outputs = true
     show_app_icon = true
     show_caption = true
-    show_count = true
-    style = "carousel"
+    show_count = false
+    style = "grid"
 
 [storage]
 key_file = ""

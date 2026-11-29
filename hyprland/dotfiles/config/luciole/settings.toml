@@ -1,0 +1,28 @@
+schema_version = 1
+
+[browser]
+always_show_tab_bar = false
+chooser_sort_by = "type"
+color_scheme = "dark"
+directories_first = true
+grid_icon_size = 32
+hidden_last = false
+list_icon_size = 16
+restore_last_window = true
+show_accessed_column = false
+show_created_column = false
+show_group_column = false
+show_hidden = true
+show_location_column = false
+show_modified_column = true
+show_owner_column = false
+show_permissions_column = false
+show_preview = true
+show_sidebar = true
+show_size_column = true
+show_type_column = true
+sidebar_width = 160
+sort_by = "type"
+sort_descending = false
+terminal_command = "kitty"
+view_mode = "list"
