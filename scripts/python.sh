@@ -12,8 +12,8 @@ source "$(dirname "$0")/conf.sh"
 # interrompe o script se algum comando falhar
 set -e
 
-VERSION="3.14.7"
-FOLDER="3.14"
+VERSION="3.15.2"
+FOLDER="3.15"
 
 printf " → Baixando Python\n"
 wget https://www.python.org/ftp/python/$VERSION/Python-$VERSION.tgz

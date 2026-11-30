@@ -256,8 +256,8 @@ hl.config({
 
 hl.config({
   input = {
-    kb_layout  = "us",
-    kb_variant = "intl",
+    kb_layout  = "us,us",
+    kb_variant = "intl,",
     kb_model   = "",
     kb_options = "",
     kb_rules   = "",
@@ -297,6 +297,9 @@ local mainMod = "SUPER" -- Sets "Windows" key as main modifier
 
 hl.bind(mainMod .. " + Q", hl.dsp.window.close(), { description = "Close active window" })
 
+-- Keyboard
+hl.bind(mainMod .. " + ALT + Space", hl.dsp.exec_cmd("hyprctl switchxkblayout all next"), { description = "Switch Keyboard Layout" })
+
 -- Apps
 hl.bind(mainMod .. " + T", hl.dsp.exec_cmd(terminal), { description = "Open Kitty" })
 hl.bind(mainMod .. " + F", hl.dsp.exec_cmd(firefox), { description = "Open Firefox" })
@@ -319,15 +322,19 @@ hl.on("window.pin", function(w)
   end
 end)
 
--- Focus Control {{{
 -- Move focus -> SUPER + H/J/K/L
 hl.bind(mainMod .. " + H", hl.dsp.focus({ direction = "left" }), { description = "Move Focus Left" })
 hl.bind(mainMod .. " + L", hl.dsp.focus({ direction = "right" }), { description = "Move Focus Right" })
 hl.bind(mainMod .. " + K", hl.dsp.focus({ direction = "up" }), { description = "Move Focus Up" })
 hl.bind(mainMod .. " + J", hl.dsp.focus({ direction = "down" }), { description = "Move Focus Down" })
--- }}}
 
--- Workspaces Control {{{
+-- Move window -> SUPER + SHIFT + H/J/K/L
+hl.bind(mainMod .. " + SHIFT + H", hl.dsp.window.move({ direction = "left" }),  { description = "Move Window Left" })
+hl.bind(mainMod .. " + SHIFT + L", hl.dsp.window.move({ direction = "right" }), { description = "Move Window Right" })
+hl.bind(mainMod .. " + SHIFT + K", hl.dsp.window.move({ direction = "up" }),    { description = "Move Window Up" })
+hl.bind(mainMod .. " + SHIFT + J", hl.dsp.window.move({ direction = "down" }),  { description = "Move Window Down" })
+
+-- Workspaces Control
 -- Switch workspaces -> SUPER + [0-9]
 -- Move active window to a workspace -> SUPER + SHIFT + [0-9]
 for i = 1, 10 do
@@ -344,29 +351,12 @@ end
 hl.bind(mainMod .. " + S",         hl.dsp.workspace.toggle_special("magic"), { description = "Open Special Workspace" })
 hl.bind(mainMod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:magic" }), { description = "Move to Special Workspace" })
 
--- Scroll through existing workspaces -> SUPER + CTRL + H/L
-hl.bind(mainMod .. " + CTRL + H", hl.dsp.focus({ workspace = "e-1" }), { description = "Scroll Left Existing Workspace" })
-hl.bind(mainMod .. " + CTRL + L", hl.dsp.focus({ workspace = "e+1" }), { description = "Scroll Right Existing Workspace" })
-
--- Scroll through next available workspaces -> SUPER + SHIFT + H/L
-hl.bind(mainMod .. " + SHIFT + H", hl.dsp.focus({ workspace = "r-1" }), { description = "Scroll Left to Next Available Workspace" })
-hl.bind(mainMod .. " + SHIFT + L", hl.dsp.focus({ workspace = "r+1" }), { description = "Scroll Right to Next Available Workspace" })
-
--- Move focus to the next empty workspace -> SUPER + CTRL + J
-hl.bind(mainMod .. " + CTRL + J", hl.dsp.focus({ workspace = "empty" }), { description = "Go to Next Empty Workspace" })
--- }}}
-
 -- Move/resize windows -> SUPER + LMB/RMB + dragging
 hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(),   { mouse = true, description = "Move Window (Mouse Left Button)" })
 hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true, description = "Resize Window (Mouse Right Button)" })
 
 -- Laptop multimedia keys for volume and LCD brightness
--- hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"), { locked = true, repeating = true })
--- hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"),      { locked = true, repeating = true })
--- hl.bind("XF86AudioMute",        hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"),     { locked = true, repeating = true })
 hl.bind("XF86AudioMicMute",     hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"),   { locked = true, repeating = true })
--- hl.bind("XF86MonBrightnessUp",  hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%+"),                  { locked = true, repeating = true })
--- hl.bind("XF86MonBrightnessDown",hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%-"),                  { locked = true, repeating = true })
 
 -- Requires playerctl
 hl.bind("XF86AudioNext",  hl.dsp.exec_cmd("playerctl next"),       { locked = true })
@@ -528,6 +518,9 @@ end
 ------------------
 ---- NOCTALIA ----
 ------------------
+
+-- Session
+hl.bind(mainMod .. " + Escape", hl.dsp.exec_cmd(ipc .. "panel-toggle session"), { description = "Session Menu" })
 
 -- Core binds
 hl.bind(mainMod .. " + Space", hl.dsp.exec_cmd(ipc .. "panel-toggle launcher"), { description = "Open Launcher" })
